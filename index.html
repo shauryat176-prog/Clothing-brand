@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXORA - The Future Is Worn. Ultra-premium futuristic luxury fashion brand.">
+<title>NEXORA | The Future Is Worn</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+    --bg-dark: #050505;
+    --bg-panel: #0a0a0a;
+    --bg-glass: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --neon-blue: #00f3ff;
+    --neon-purple: #bc13fe;
+    --neon-pink: #ff00e6;
+    --text-white: #ffffff;
+    --text-gray: #a0a0a0;
+    --font-head: 'Orbitron', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* RESET & BASE */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background-color: var(--bg-dark); color: var(--text-white); font-family: var(--font-body); overflow-x: hidden; line-height: 1.6; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--neon-purple); }
+
+/* CONTAINER & UTILITIES */
+.container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+.section-padding { padding: 120px 0; }
+.text-gradient { background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* LOADER */
+.loader {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #000; z-index: 10000; display: flex; justify-content: center; align-items: center; flex-direction: column;
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+.loader-logo { font-family: var(--font-head); font-size: 3rem; font-weight: 900; letter-spacing: 4px; color: #fff; text-shadow: 0 0 20px var(--neon-purple); animation: pulse 1.5s infinite; }
+.loader-bar { width: 200px; height: 2px; background: #222; margin-top: 20px; border-radius: 2px; overflow: hidden; }
+.loader-progress { position: absolute; top: 0; left: 0; height: 100%; width: 0%; background: var(--neon-blue); box-shadow: 0 0 10px var(--neon-blue); animation: load 2s ease-in-out forwards; }
+@keyframes load { 0% {width: 0%;} 100% {width: 100%;} }
+@keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; text-shadow: 0 0 40px var(--neon-blue); } 100% { opacity: 0.6; } }
+
+/* NAVBAR */
+.navbar { position: fixed; top: 0; width: 100%; padding: 25px 0; z-index: 1000; transition: var(--transition); }
+.navbar.scrolled { background: rgba(5,5,5,0.9); backdrop-filter: blur(20px); padding: 15px 0; border-bottom: 1px solid var(--glass-border); }
+.nav-container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-family: var(--font-head); font-size: 1.8rem; font-weight: 900; letter-spacing: 3px; color: #fff; }
+.logo span { color: var(--neon-purple); }
+.nav-links { display: flex; gap: 40px; }
+.nav-links a { color: var(--text-white); font-weight: 500; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; position: relative; transition: color 0.3s; }
+.nav-links a:hover { color: var(--neon-blue); }
+.nav-links a::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 0; height: 2px; background: var(--neon-blue); box-shadow: 0 0 8px var(--neon-blue); transition: var(--transition); }
+.nav-links a:hover::after { width: 100%; }
+.nav-icons { display: flex; gap: 25px; font-size: 1.2rem; cursor: pointer; align-items: center; }
+.cart-icon-wrapper { position: relative; animation: glow 2s infinite alternate; }
+.cart-icon-wrapper i { text-shadow: 0 0 5px var(--neon-pink), 0 0 10px var(--neon-pink); transition: 0.3s; }
+.cart-icon-wrapper:hover i { text-shadow: 0 0 15px var(--neon-pink), 0 0 30px var(--neon-pink); }
+.cart-count { position: absolute; top: -8px; right: -8px; background: var(--neon-pink); color: #fff; font-size: 0.65rem; width: 18px; height: 18px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; transition: transform 0.3s; }
+.cart-icon-wrapper:hover .cart-count { transform: scale(1.2); }
+@keyframes glow { 0% { filter: drop-shadow(0 0 5px var(--neon-blue)); } 100% { filter: drop-shadow(0 0 15px var(--neon-purple)); } }
+
+/* HERO */
+.hero { height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at center, #1a1a2e 0%, #050505 70%); z-index: 0; }
+.hero-content { position: relative; z-index: 2; text-align: center; max-width: 900px; padding: 20px; }
+.hero-subtitle { font-family: var(--font-head); color: var(--neon-purple); letter-spacing: 6px; text-transform: uppercase; margin-bottom: 20px; font-size: 1rem; animation: fadeInDown 1s ease; }
+.hero-title { font-family: var(--font-head); font-size: clamp(3rem, 8vw, 6rem); font-weight: 900; line-height: 1.1; margin-bottom: 20px; text-transform: uppercase; animation: fadeInUp 1s ease 0.3s backwards; }
+.hero-desc { font-size: 1.2rem; color: var(--text-gray); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; animation: fadeInUp 1s ease 0.6s backwards; }
+.btn-group { animation: fadeInUp 1s ease 0.9s backwards; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 16px 45px; font-family: var(--font-head); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; border: 1px solid rgba(255,255,255,0.1); color: #fff; text-decoration: none; position: relative; overflow: hidden; transition: var(--transition); background: transparent; cursor: pointer; font-size: 0.9rem; }
+.btn-primary { background: #fff; color: #000; border: none; }
+.btn-primary:hover { background: var(--neon-blue); box-shadow: 0 0 30px var(--neon-blue); }
+.btn-outline { background: transparent; border: 1px solid #fff; }
+.btn-outline:hover { background: rgba(255,255,255,0.1); border-color: var(--neon-purple); color: var(--neon-purple); box-shadow: 0 0 20px rgba(188, 19, 254, 0.4); }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+/* COLLECTIONS */
+.collections { background: var(--bg-dark); position: relative; }
+.section-header { text-align: center; margin-bottom: 80px; }
+.section-title { font-family: var(--font-head); font-size: 2.5rem; margin-bottom: 15px; text-transform: uppercase; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+.product-card { background: var(--bg-panel); border: 1px solid var(--glass-border); position: relative; overflow: hidden; transition: var(--transition); }
+.product-card:hover { transform: translateY(-10px); border-color: var(--neon-purple); box-shadow: 0 10px 40px rgba(188, 19, 254, 0.15); }
+.product-img-wrapper { height: 380px; overflow: hidden; position: relative; background: #111; }
+.product-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease, filter 0.5s ease; opacity: 0.9; }
+.product-card:hover .product-img { transform: scale(1.1); opacity: 1; filter: brightness(1.1); }
+.product-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; gap: 15px; opacity: 0; transition: var(--transition); }
+.product-card:hover .product-overlay { opacity: 1; }
+.overlay-btn { padding: 10px 20px; border: 1px solid #fff; color: #fff; text-decoration: none; transition: var(--transition); font-weight: 600; letter-spacing: 1px; }
+.overlay-btn:hover { background: var(--neon-purple); border-color: var(--neon-purple); box-shadow: 0 0 15px var(--neon-purple); }
+.product-info { text-align: center; padding: 15px; }
+.product-info h3 { font-family: var(--font-head); font-size: 1.2rem; margin-bottom: 5px; }
+.product-info p { color: var(--neon-blue); font-weight: bold; }
+
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader">
+    <div class="loader-logo">NEXORA</div>
+    <div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container container">
+        <div class="logo">NEX<span>ORA</span></div>
+        <div class="nav-links">
+            <a href="#collections">Collections</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-icons">
+            <div class="cart-icon-wrapper"><i class="fas fa-shopping-cart"></i><div class="cart-count">2</div></div>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <div class="hero-subtitle">FUTURISTIC LUXURY</div>
+        <div class="hero-title">THE FUTURE IS WORN</div>
+        <div class="hero-desc">Experience ultra-premium fashion that defines tomorrow, today.</div>
+        <div class="btn-group">
+            <a href="#collections" class="btn btn-primary">Shop Now</a>
+            <a href="#about" class="btn btn-outline">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="collections section-padding" id="collections">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Our Collection</h2>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1600180758895-d45dfdffcd7b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTI4MzR8MHwxfHNlYXJjaHwxfHxmdXR1cmlzdGljJTIwZmFzaGlvbnxlbnwwfHx8fDE2OTE1NzU1Mzg&ixlib=rb-4.0.3&q=80&w=400" alt="Product 1" class="product-img">
+                    <div class="product-overlay">
+                        <a href="#" class="overlay-btn">View</a>
+                        <a href="#" class="overlay-btn">Buy</a>
+                    </div>
+                </div>
+                <div class="product-info"><h3>Neo Jacket</h3><p>$299</p></div>
+            </div>
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1613474259864-d94ed02e84d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400" alt="Product 2" class="product-img">
+                    <div class="product-overlay">
+                        <a href="#" class="overlay-btn">View</a>
+                        <a href="#" class="overlay-btn">Buy</a>
+                    </div>
+                </div>
+                <div class="product-info"><h3>Futura Boots</h3><p>$349</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    window.addEventListener('load', () => {
+        document.querySelector('.loader').style.opacity = '0';
+        setTimeout(() => { document.querySelector('.loader').style.display = 'none'; }, 800);
+    });
+
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if(window.scrollY > 50) navbar.classList.add('scrolled');
+        else navbar.classList.remove('scrolled');
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    window.addEventListener('scroll', () => {
+        for(const reveal of reveals){
+            const windowHeight = window.innerHeight;
+            const revealTop = reveal.getBoundingClientRect().top;
+            if(revealTop < windowHeight - 100) reveal.classList.add('active');
+        }
+    });
+</script>
+</body>
+</html>
